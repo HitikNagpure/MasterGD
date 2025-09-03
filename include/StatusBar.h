@@ -46,7 +46,7 @@ public:
     // Display methods
     void drawStatusBar();
     void clearStatusBar();
-    void drawStatusBarIntegrated();  // ✅ Add this method declaration
+    void drawStatusBarIntegrated();
 
     
     // Getters

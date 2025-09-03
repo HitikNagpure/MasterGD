@@ -4,6 +4,8 @@
 #include "WifiPortal.h"
 #include "Weather.h"
 #include "WeatherDisplay.h"
+#include <Fonts/FreeSansBold12pt7b.h>
+#include <Fonts/FreeSans9pt7b.h>
 #include "Location.h"
 #include "DHT22.h"
 #include "StatusBar.h"  
@@ -359,22 +361,20 @@ void loop() {
     // Set sleep mode and show sleeping message with integrated approach
     statusBar.setSleepMode(true);
     
-    // Show sleep screen with integrated status bar
-    display.setFullWindow();
-    display.firstPage();
-    do {
-      display.fillScreen(GxEPD_WHITE);
-      statusBar.drawStatusBarIntegrated();  // This will show "Sleeping..."
-      
-      // Optional: Add sleep message in center
-      display.setFont(&FreeSansBold12pt7b);
-      display.setTextColor(GxEPD_BLACK);
-      display.setCursor(10, 150);
-      display.println("Device going to sleep...");
-      display.setCursor(10, 180);
-      display.println("Wave to wake up!");
-      
-    } while (display.nextPage());
+    // Keep the last weather data on display before sleep
+    String timeStr = getTimeString();
+    String dateStr = getDateString();
+    String dayStr = getDayString();
+    String locationStr = getLocationString(deviceLocation);
+    float indoorTemp = dhtSensor.readTemperature();
+    float humidity = dhtSensor.readHumidity();
+
+    // Show the last known weather data before sleeping
+    showWeatherOnDisplay(weatherCondition, weatherTemp, indoorTemp, humidity, 
+                        timeStr, dateStr, dayStr, locationStr);
+
+    // Just update status bar to sleeping state
+    statusBar.setSleepMode(true);
     
     delay(3000); // Show message for 3 seconds
     
