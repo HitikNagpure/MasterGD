@@ -114,7 +114,7 @@ void showWeatherOnDisplay(const String& condition, float outdoorTemp,
     if (riddle.title.length() > 0) {
         display.setTextColor(GxEPD_RED);
         display.setCursor(20, y);
-        display.print("Riddle: ");
+        display.print(riddle.theme + " Riddle: ");
         display.setTextColor(GxEPD_BLACK);
         display.println(riddle.body);
         y += 30;
@@ -124,7 +124,7 @@ void showWeatherOnDisplay(const String& condition, float outdoorTemp,
     if (news.title.length() > 0) {
         display.setTextColor(GxEPD_RED);
         display.setCursor(20, y);
-        display.print("News: ");
+        display.print(news.theme + " News: ");
         display.setTextColor(GxEPD_BLACK);
         display.println(news.title);
 

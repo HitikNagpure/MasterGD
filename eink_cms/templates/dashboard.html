@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="card">
-  <h2>Dashboard</h2>
+  <h2>Dashboard - Updated Version</h2>
   <p>Quick links:</p>
   <div class="actions">
     <a class="btn" href="{{ url_for('new_content') }}">+ New Item</a>
@@ -10,9 +10,40 @@
 </div>
 
 <div class="card">
-  <h3>API Tips</h3>
+  <h3>API Documentation</h3>
+  <h4>Basic API Usage:</h4>
   <p>Latest joke: <code>/api/v1/latest?category=joke</code></p>
   <p>Random riddle: <code>/api/v1/random?category=riddle</code></p>
   <p>Latest news: <code>/api/v1/latest?category=news</code></p>
+  
+  <h4>Themed Content:</h4>
+  <p>Get themes for category: <code>/api/v1/themes?category=joke</code></p>
+  <p>Tech themed joke: <code>/api/v1/random?category=joke&theme=tech</code></p>
+  <p>Bollywood news: <code>/api/v1/latest?category=news&theme=bollywood</code></p>
+  
+  <h4>Available Themes:</h4>
+  <div class="themes-list">
+    <div>
+      <strong>Jokes & News:</strong>
+      <ul>
+        <li>tech</li>
+        <li>bollywood</li>
+        <li>hollywood</li>
+        <li>politics</li>
+        <li>sports</li>
+        <li>general</li>
+      </ul>
+    </div>
+    <div>
+      <strong>Riddles:</strong>
+      <ul>
+        <li>tech</li>
+        <li>movies</li>
+        <li>science</li>
+        <li>general</li>
+        <li>brain_teasers</li>
+      </ul>
+    </div>
+  </div>
 </div>
 {% endblock %}

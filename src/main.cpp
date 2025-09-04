@@ -171,6 +171,39 @@ void updateWeatherAndDisplayWithStatus() {
     float indoorTemp = dhtSensor.readTemperature();
     float humidity = dhtSensor.readHumidity();
     
+    // Fetch themed content based on time of day
+    struct tm timeinfo;
+    getLocalTime(&timeinfo);
+    int hour = timeinfo.tm_hour;
+    
+    Content joke, riddle, news;
+    
+    // Morning (6-12): Tech news and jokes
+    if (hour >= 6 && hour < 12) {
+        joke = CMSManager::getTechJoke();
+        riddle = CMSManager::getTechRiddle();
+        news = CMSManager::getTechNews();
+    }
+    // Afternoon (12-17): Entertainment
+    else if (hour >= 12 && hour < 17) {
+        int choice = random(2);
+        joke = choice ? CMSManager::getBollywoodJoke() : CMSManager::getHollywoodJoke();
+        news = choice ? CMSManager::getBollywoodNews() : CMSManager::getHollywoodNews();
+        riddle = CMSManager::getRiddle("movies");
+    }
+    // Evening (17-22): Mix of politics and sports
+    else if (hour >= 17 && hour < 22) {
+        joke = CMSManager::getSportsJoke();
+        riddle = CMSManager::getRiddle("general");
+        news = CMSManager::getPoliticsNews();
+    }
+    // Night (22-6): Science and brain teasers
+    else {
+        joke = CMSManager::getJoke("general");
+        riddle = CMSManager::getScienceRiddle();
+        news = CMSManager::getScienceNews();
+    }
+    
     Serial.println("📺 Updating display with integrated status bar...");
     delay(500);
     
