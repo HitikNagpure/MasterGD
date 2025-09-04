@@ -59,7 +59,7 @@ void initDisplay() {
 
 
 // Store welcome strings in PROGMEM to save RAM
-const char WELCOME_LINE1[] PROGMEM = "Welcome";
+const char WELCOME_LINE1[] PROGMEM = "Powered By";
 const char WELCOME_LINE2[] PROGMEM = "Thumbstack Technologies";
 
 void showWelcomeMessage() {

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Dashboard</h2>
+  <p>Quick links:</p>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('new_content') }}">+ New Item</a>
+    <a href="{{ url_for('list_content') }}">View All</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>API Tips</h3>
+  <p>Latest joke: <code>/api/v1/latest?category=joke</code></p>
+  <p>Random riddle: <code>/api/v1/random?category=riddle</code></p>
+  <p>Latest news: <code>/api/v1/latest?category=news</code></p>
+</div>
+{% endblock %}

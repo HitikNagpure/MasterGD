@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>New Content</h2>
+  <form method="post">
+    <div class="row">
+      <div>
+        <label>Title</label>
+        <input class="input" name="title" required>
+      </div>
+      <div>
+        <label>Category</label>
+        <select name="category" class="input" required>
+          <option value="joke">Joke</option>
+          <option value="riddle">Riddle</option>
+          <option value="news">News</option>
+        </select>
+      </div>
+    </div>
+    <label>Body</label>
+    <textarea class="input" name="body" rows="6" required></textarea>
+
+    <div class="row" style="margin-top:10px">
+      <div>
+        <label>Publish now?</label>
+        <select class="input" name="is_published">
+          <option value="yes" selected>Yes</option>
+          <option value="no">No (save as draft)</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn" type="submit">Save</button>
+      <a style="margin-left:8px" href="{{ url_for('list_content') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

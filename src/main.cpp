@@ -11,6 +11,8 @@
 #include "StatusBar.h"  
 #include <WiFi.h>
 #include "time.h"
+#include "SleepWallpaper.h"
+#include "custom_eink_image.h"
 
 #define IR_PIN 32  
 #define DHT_PIN 4
@@ -221,7 +223,7 @@ void setup() {
   // Show welcome message only on first boot (not on wake from sleep)
   if (!initialSetupComplete) {
     showWelcomeMessage();
-    delay(5000);
+    delay(1000);
   }
 
   // Initialize wake time
@@ -369,14 +371,25 @@ void loop() {
     float indoorTemp = dhtSensor.readTemperature();
     float humidity = dhtSensor.readHumidity();
 
-    // Show the last known weather data before sleeping
-    showWeatherOnDisplay(weatherCondition, weatherTemp, indoorTemp, humidity, 
-                        timeStr, dateStr, dayStr, locationStr);
+    // Display sleep image
+    display.setFullWindow();
+    display.firstPage();
+    do {
+        display.fillScreen(GxEPD_WHITE);
+        
+        // Draw black layer
+        display.drawBitmap(0, 0, blackLayer, EINK_W, EINK_H, GxEPD_BLACK);
+        
+        // Draw red layer
+        display.drawBitmap(0, 0, redLayer, EINK_W, EINK_H, GxEPD_RED);
 
-    // Just update status bar to sleeping state
-    statusBar.setSleepMode(true);
+        // Draw status bar on top
+        statusBar.setSleepMode(true);
+        statusBar.drawStatusBarIntegrated();
+        
+    } while (display.nextPage());
     
-    delay(3000); // Show message for 3 seconds
+    delay(3000); // Show image for 3 seconds
     
     Serial.println("🎯 Going to deep sleep...");
     Serial.println("📱 Wake source: IR motion sensor LOW (GPIO32)");

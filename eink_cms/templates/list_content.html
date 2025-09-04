@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>All Content</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for it in items %}
+      <tr>
+        <td>{{ it.id }}</td>
+        <td>{{ it.title }}</td>
+        <td><span class="badge">{{ it.category }}</span></td>
+        <td>
+          {% if it.is_published %}
+            <span class="badge published">published</span>
+          {% else %}
+            <span class="badge draft">draft</span>
+          {% endif %}
+        </td>
+        <td>{{ it.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td class="actions">
+          <form method="post" action="{{ url_for('delete_content', item_id=it.id) }}" onsubmit="return confirm('Delete this item?');">
+            <button class="btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No items yet. <a href="{{ url_for('new_content') }}">Create one</a>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
